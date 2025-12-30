@@ -1,0 +1,44 @@
+clarity-score-extension/
+├── src/
+│   ├── background/
+│   │   ├── background.ts          # Service worker
+│   │   └── api.ts                 # API client
+│   ├── content/
+│   │   ├── content.ts             # Content script
+│   │   ├── injector.tsx           # React injector
+│   │   └── platforms/
+│   │       ├── slack.ts           # Slack integration
+│   │       ├── gmail.ts           # Gmail integration
+│   │       └── gdocs.ts           # Google Docs integration
+│   ├── components/
+│   │   ├── ScoreIndicator.tsx     # Score display widget
+│   │   ├── FeedbackPanel.tsx      # Issue list
+│   │   ├── OverrideButton.tsx     # Emergency override
+│   │   └── LoadingState.tsx       # Loading indicator
+│   ├── popup/
+│   │   ├── Popup.tsx              # Extension popup
+│   │   └── Settings.tsx           # User settings
+│   ├── dashboard/
+│   │   ├── pages/
+│   │   │   ├── index.tsx          # Dashboard home
+│   │   │   ├── analytics.tsx     # Analytics page
+│   │   │   └── settings.tsx      # Admin settings
+│   │   ├── components/
+│   │   │   ├── ScoreChart.tsx    # Score trends
+│   │   │   ├── IssueBreakdown.tsx
+│   │   │   └── TeamComparison.tsx
+│   ├── store/
+│   │   └── store.ts               # Zustand store
+│   ├── types/
+│   │   └── index.ts               # TypeScript types
+│   └── utils/
+│       ├── debounce.ts
+│       └── storage.ts
+├── public/
+│   ├── manifest.json
+│   ├── icons/
+│   └── popup.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── tailwind.config.js

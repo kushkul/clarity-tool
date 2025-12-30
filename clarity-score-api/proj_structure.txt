@@ -1,0 +1,48 @@
+├── app/
+│   ├── __init__.py
+│   ├── main.py                 # FastAPI app entry
+│   ├── config.py               # Configuration
+│   ├── dependencies.py         # Shared dependencies
+│   │
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── v1/
+│   │   │   ├── __init__.py
+│   │   │   ├── router.py       # Main router
+│   │   │   ├── analyze.py      # Analysis endpoints
+│   │   │   ├── auth.py         # Auth endpoints
+│   │   │   ├── users.py        # User management
+│   │   │   └── analytics.py    # Analytics endpoints
+│   │
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── analyzers/
+│   │   │   ├── __init__.py
+│   │   │   ├── clarity.py      # Clarity scoring
+│   │   │   ├── directness.py   # Directness scoring
+│   │   │   ├── action.py       # Action orientation
+│   │   │   └── structure.py    # Structure scoring
+│   │   ├── scoring.py          # Score aggregation
+│   │   └── feedback.py         # Feedback generation
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── database.py         # SQLAlchemy models
+│   │   └── schemas.py          # Pydantic schemas
+│   │
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── auth_service.py
+│   │   ├── user_service.py
+│   │   ├── cache_service.py
+│   │   └── analytics_service.py
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       ├── nlp_utils.py
+│       └── text_utils.py
+│
+├── tests/
+├── alembic/                    # DB migrations
+├── requirements.txt
+└── docker-compose.yml
