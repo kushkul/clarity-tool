@@ -4,7 +4,8 @@ from fastapi.middleware.gzip import GZipMiddleware
 import sentry_sdk
 from app.api.v1.router import api_router
 from app.config import settings
-from app.models.database import engine, Base
+from app.models.database import Base
+from app.dependencies import engine
 
 # Initialize Sentry
 if settings.SENTRY_DSN:

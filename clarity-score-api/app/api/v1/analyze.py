@@ -12,7 +12,7 @@ router = APIRouter()
 scoring_engine = ScoringEngine()
 cache_service = CacheService()
 
-@router.post("/analyze", response_model=AnalyzeResponse)
+@router.post("", response_model=AnalyzeResponse)
 @rate_limit(requests_per_minute=settings.RATE_LIMIT_PER_MINUTE)
 async def analyze_text(
     request: AnalyzeRequest,
@@ -34,7 +34,9 @@ async def analyze_text(
     
     # Run analysis
     try:
+        print(request.text)
         overall_score, breakdown, issues = scoring_engine.analyze_text(request.text)
+        print(overall_score, breakdown, issues)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Analysis failed: {str(e)}")
     
@@ -60,9 +62,9 @@ async def analyze_text(
     
     return response
 
-@router.post("/analyze/batch")
+@router.post("/batch")
 async def analyze_batch(
-    texts: List[str],
+    texts: list[str],
     current_user = Depends(get_current_user)
 ):
     """
