@@ -27,7 +27,7 @@ export const gmailPlatform: Platform = {
         return element.innerText || element.textContent || '';
     },
 
-    injectWidget: (element: HTMLElement, component: React.ReactElement): void => {
+    injectWidget: (element: HTMLElement, _component: React.ReactElement): void => {
         const container = document.createElement('div');
         container.id = 'clarity-score-widget';
         container.style.cssText = 'margin: 12px 0; padding: 12px; background: #f9fafb; border-radius: 8px;';

@@ -24,7 +24,7 @@
                 "https://docs.google.com/*"
             ],
             "js": [
-                "src/content/content.ts"
+                "src/content/content.tsx"
             ],
             "css": [
                 "src/content/styles.css"

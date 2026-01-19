@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnalyzeResponse, Issue } from '../types';
+import { AnalyzeResponse } from '../types';
 import { AlertCircle, AlertTriangle, Info, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface Props {

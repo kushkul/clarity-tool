@@ -28,7 +28,7 @@ export const slackPlatform: Platform = {
         return element.innerText || element.textContent || '';
     },
 
-    injectWidget: (element: HTMLElement, component: React.ReactElement): void => {
+    injectWidget: (element: HTMLElement, _component: React.ReactElement): void => {
         const container = document.createElement('div');
         container.id = 'clarity-score-widget';
         container.style.cssText = 'margin-top: 8px; padding: 8px;';

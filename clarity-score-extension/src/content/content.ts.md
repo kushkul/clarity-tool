@@ -116,7 +116,10 @@ function setupTextAreaMonitoring(textArea: HTMLElement) {
         if (!container) {
             container = document.createElement('div');
             container.id = 'clarity-score-widget';
-            currentPlatform!.injectWidget(textArea, <div />);
+            // Create a proper DOM element for the widget container
+            const widgetContainer = document.createElement('div');
+            widgetContainer.id = 'clarity-score-widget';
+            currentPlatform!.injectWidget(textArea, widgetContainer);
             container = document.getElementById('clarity-score-widget');
         }
 
@@ -135,17 +138,17 @@ function setupTextAreaMonitoring(textArea: HTMLElement) {
         {!score.can_send && (
             <div className="mt-2" >
         <OverrideButton 
-                  onOverride={() => allowSend()}
+                                    onOverride={() => allowSend()}
     disabled = { false}
         />
         </div>
-            )
+                        )
 }
 </div>
-        )}
+                )}
 </div>
-    );
-  }
+        );
+    }
 }
 
 // Intercept send button

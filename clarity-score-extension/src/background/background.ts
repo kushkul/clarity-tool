@@ -5,7 +5,7 @@ import { AnalyzeRequest } from '../types';
 const resultCache = new Map<string, any>();
 
 // Listen for messages from content scripts
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message.type === 'ANALYZE_TEXT') {
         handleAnalyze(message.data)
             .then(sendResponse)
@@ -26,6 +26,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         });
         return true;
     }
+
+    return false; // Explicitly return false for unhandled messages
 });
 
 async function handleAnalyze(request: AnalyzeRequest) {

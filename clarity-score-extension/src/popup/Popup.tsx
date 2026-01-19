@@ -381,28 +381,29 @@ const SettingsTab: React.FC<{
             <div className="pt-4 border-t border-gray-200">
                 <p className="text-xs text-gray-600 mb-2">Need Help?</p>
                 <div className="space-y-2">
+                    <a
+                        href="https://docs.clarityscore.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between p-2 hover:bg-gray-50 rounded text-sm text-gray-700"
+                    >
+                        <span>Documentation</span>
+                        <ExternalLink className="w-3 h-3" />
+                    </a>
 
-                    href="https://docs.clarityscore.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between p-2 hover:bg-gray-50 rounded text-sm text-gray-700"
-          >
-                    <span>Documentation</span>
-                    <ExternalLink className="w-3 h-3" />
-                </a>
-
-                href="https://support.clarityscore.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-2 hover:bg-gray-50 rounded text-sm text-gray-700"
-          >
-                <span>Support</span>
-                <ExternalLink className="w-3 h-3" />
-            </a>
+                    <a
+                        href="https://support.clarityscore.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between p-2 hover:bg-gray-50 rounded text-sm text-gray-700"
+                    >
+                        <span>Support</span>
+                        <ExternalLink className="w-3 h-3" />
+                    </a>
+                </div>
+            </div>
         </div>
-      </div >
-    </div >
-  );
+    );
 };
 
 // Stat Card Component
