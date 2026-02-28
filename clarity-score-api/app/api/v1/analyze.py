@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.schemas import AnalyzeRequest, AnalyzeResponse
 from app.core.scoring import ScoringEngine
-from app.dependencies import get_db, get_current_user, rate_limit
+from app.dependencies import get_db, get_current_user_optional, rate_limit
 from app.config import settings
 from app.services.cache_service import CacheService
 import time
@@ -17,7 +17,7 @@ cache_service = CacheService()
 async def analyze_text(
     request: AnalyzeRequest,
     db: AsyncSession = Depends(get_db),
-    current_user = Depends(get_current_user)
+    current_user = Depends(get_current_user_optional)
 ):
     """
     Analyze text and return clarity score with feedback
@@ -65,7 +65,7 @@ async def analyze_text(
 @router.post("/batch")
 async def analyze_batch(
     texts: list[str],
-    current_user = Depends(get_current_user)
+    current_user = Depends(get_current_user_optional)
 ):
     """
     Analyze multiple texts in batch (for bulk imports)

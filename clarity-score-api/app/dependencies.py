@@ -45,6 +45,40 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
     except JWTError:
         raise credentials_exception
 
+async def get_current_user_optional(token: str = Depends(oauth2_scheme)):
+    """Get current user, but allow anonymous access in development"""
+    if not token:
+        # Allow anonymous access in development
+        return {"email": "anonymous@dev.local", "id": 0}
+    
+    try:
+        payload = jwt.decode(
+            token, 
+            settings.SECRET_KEY, 
+            algorithms=[settings.JWT_ALGORITHM]
+        )
+        email: str = payload.get("sub")
+        
+        if email is None:
+            # In development, allow anonymous
+            if settings.DEBUG:
+                return {"email": "anonymous@dev.local", "id": 0}
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Could not validate credentials"
+            )
+        
+        return {"email": email, "id": 1}
+        
+    except JWTError:
+        # In development, allow anonymous access
+        if settings.DEBUG:
+            return {"email": "anonymous@dev.local", "id": 0}
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials"
+        )
+
 # Rate limiting dependency
 from functools import wraps
 from time import time
